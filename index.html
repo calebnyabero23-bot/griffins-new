@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NCN SHOP | Next-Gen Tech</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-main">
+            <div class="logo" onclick="showPage('home')">
+                <h1>NCN</h1>
+                <span>Next-Gen Tech & Gadgets</span>
+            </div>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search for products...">
+                <button onclick="searchProduct()"><i class="fa fa-search"></i></button>
+            </div>
+            <div class="nav-actions">
+                <div class="action-item" onclick="showPage('login')">
+                    <i class="fa fa-user"></i> <span>Login / Register</span>
+                </div>
+                <div class="action-item">
+                    <i class="fa fa-heart"></i> <span>Wishlist</span>
+                </div>
+                <div class="action-item cart-trigger" onclick="showPage('cart')">
+                    <i class="fa fa-shopping-cart"></i>
+                    <span id="cart-count">0</span>
+                    <span>Cart</span>
+                </div>
+            </div>
+        </div>
+        <nav class="sub-nav">
+            <ul>
+                <li onclick="showPage('products')">Shop <i class="fa fa-chevron-down"></i></li>
+                <li>Deals <i class="fa fa-chevron-down"></i></li>
+                <li onclick="showPage('about')">About Us <i class="fa fa-chevron-down"></i></li>
+                <li onclick="showPage('contact')">Contact</li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="content">
+        <section id="home" class="page active">
+            <div class="hero">
+                <div class="hero-text">
+                    <h3>LATEST TECH TRENDS</h3>
+                    <h1>UPGRADE YOUR GEAR</h1>
+                    <p>Best Deals on All the Newest Gadgets!</p>
+                    <button class="btn-shop" onclick="showPage('products')">SHOP NOW</button>
+                </div>
+                <div class="hero-image">
+                    <img src="https://i.ibb.co/mS6S0f3/hero-devices.png" alt="Gadgets">
+                </div>
+            </div>
+
+            <div class="features">
+                <div class="f-box"><i class="fa fa-truck"></i> <div><strong>Free Shipping</strong><p>On Orders Over $100</p></div></div>
+                <div class="f-box"><i class="fa fa-headset"></i> <div><strong>24/7 Support</strong><p>We're Here to Help</p></div></div>
+                <div class="f-box"><i class="fa fa-sync"></i> <div><strong>Easy Returns</strong><p>30-Day Guarantee</p></div></div>
+            </div>
+
+            <h2 class="section-title">Featured Products</h2>
+            <div class="product-grid" id="featuredGrid"></div>
+
+            <h2 class="section-title">Shop by Category</h2>
+            <div class="category-grid">
+                <div class="cat-card" onclick="filterCategory('Smartphones')">
+                    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300" alt="Phones">
+                    <div class="cat-name">Smartphones</div>
+                </div>
+                <div class="cat-card" onclick="filterCategory('Laptops')">
+                    <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=300" alt="Laptops">
+                    <div class="cat-name">Laptops</div>
+                </div>
+                <div class="cat-card" onclick="filterCategory('Wearables')">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300" alt="Watches">
+                    <div class="cat-name">Wearables</div>
+                </div>
+                <div class="cat-card" onclick="filterCategory('Audio')">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300" alt="Audio">
+                    <div class="cat-name">Audio</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="products" class="page">
+            <h2 class="section-title">All Products</h2>
+            <div class="product-grid" id="allProducts"></div>
+        </section>
+
+        <section id="login" class="page">
+            <div class="login-container">
+                <h2>Admin Login</h2>
+                <p>Access your dashboard</p>
+                <input type="text" id="username" placeholder="Username">
+                <input type="password" id="password" placeholder="Password">
+                <button class="btn-shop" onclick="login()">Login</button>
+                <p id="loginError" style="color:red; margin-top:10px;"></p>
+            </div>
+        </section>
+
+        <section id="admin" class="page">
+            <h2 class="section-title">Admin Dashboard</h2>
+            <div class="admin-grid">
+                <div class="admin-form">
+                    <h3>Add New Product</h3>
+                    <input type="text" id="pName" placeholder="Product Name">
+                    <input type="number" id="pPrice" placeholder="Price">
+                    <input type="text" id="pImg" placeholder="Image URL">
+                    <select id="pCat">
+                        <option value="Smartphones">Smartphones</option>
+                        <option value="Laptops">Laptops</option>
+                        <option value="Wearables">Wearables</option>
+                        <option value="Audio">Audio</option>
+                    </select>
+                    <button class="btn-shop" onclick="addProduct()">Upload to Shop</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="cart" class="page">
+            <h2 class="section-title">Your Cart</h2>
+            <div id="cartList"></div>
+            <div class="cart-summary">
+                <h3>Total: KES <span id="cartTotal">0</span></h3>
+                <button class="btn-shop" onclick="alert('Order Confirmed!')">Checkout</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>NCN SHOP &copy; 2024 | calebnyabero23@gmail.com | 0768766155</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
